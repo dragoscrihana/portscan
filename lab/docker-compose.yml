@@ -1,0 +1,27 @@
+# PortScope test environment: real services, with vulnerable and patched versions, for demonstration.
+# All ports are bound EXCLUSIVELY to 127.0.0.1: nothing is exposed on the local network.
+# Start:    docker compose -f lab/docker-compose.yml up -d --build
+# Stop:     docker compose -f lab/docker-compose.yml down
+name: portscope-lab
+services:
+  web-vulnerabil:            # Apache 2.4.49: CVE-2021-41773 / CVE-2021-42013 (KEV)
+    image: httpd:2.4.49
+    ports: ["127.0.0.1:80:80"]
+    restart: unless-stopped
+  web-corectat:              # Apache 2.4.62: patched version, control with no CVE
+    image: httpd:2.4.62
+    ports: ["127.0.0.1:8080:80"]
+    restart: unless-stopped
+  ssh:                       # OpenSSH 9.3p2: within the regreSSHion range (CVE-2024-6387)
+    build: ./ssh
+    ports: ["127.0.0.1:22:22"]
+    restart: unless-stopped
+  redis:                     # Redis 6.0.16 without a password: exposed database
+    image: redis:6.0.16
+    command: ["redis-server", "--protected-mode", "no"]
+    ports: ["127.0.0.1:6379:6379"]
+    restart: unless-stopped
+  ftp:                       # current vsftpd: patched control (the 2.3.4 backdoor does not apply)
+    build: ./ftp
+    ports: ["127.0.0.1:21:21"]
+    restart: unless-stopped

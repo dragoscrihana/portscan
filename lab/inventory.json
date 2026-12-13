@@ -1,0 +1,7 @@
+[
+  {"type":"inventory","target":"127.0.0.1","port":80,"service":"Apache httpd","version":"2.4.49"},
+  {"type":"inventory","target":"127.0.0.1","port":8080,"service":"Apache httpd","version":"2.4.62"},
+  {"type":"inventory","target":"127.0.0.1","port":22,"service":"OpenSSH","version":"9.3p2"},
+  {"type":"inventory","target":"127.0.0.1","port":6379,"service":"Redis","version":"6.0.16"},
+  {"type":"inventory","target":"127.0.0.1","port":21,"service":"vsftpd","version":"3.0.5"}
+]

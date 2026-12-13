@@ -1,0 +1,20 @@
+# Dependencies and generated caches
+node_modules/
+__pycache__/
+*.py[cod]
+*.log
+
+# Temporary files (lab.test.mjs writes tmp/test-report.pdf here)
+tmp/
+
+# Runtime data: scan history and the NVD/EPSS cache.
+# data/report-model.config (the report model choice) stays in git.
+data/*.json
+data/cve-cache/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Project documents (documentation, presentation)
+output/
